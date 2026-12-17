@@ -220,3 +220,8 @@ function mostrarTela() {
 // Mostra a tela certa ao abrir a página e sempre que o "#" mudar
 window.addEventListener("hashchange", mostrarTela);
 mostrarTela();
+
+/* ---------- Registro do service worker (permite instalar e usar offline) ---------- */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}

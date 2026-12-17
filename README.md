@@ -22,7 +22,9 @@ Basta dar dois cliques no arquivo `index.html`. Ele abre no navegador.
 | `estilo.css` | Aparência: cores (verde, marrom, branco, cinza), tamanhos, cartões e tabela. |
 | `app.js` | Lógica: decide qual tela mostrar pelo `#` do endereço, desenha as telas e faz a pesquisa. |
 | `especies.js` | Dados das 5 espécies e lista de referências. |
-| `manifest.json` | Informações para instalar como aplicativo (PWA). Será completado na entrega de 12/02. |
+| `manifest.json` | Informações para instalar como aplicativo (nome, cores, ícones). |
+| `sw.js` | Service worker: permite instalar o app e abrir sem internet. |
+| `icone-192.png`, `icone-512.png` | Ícones provisórios (trocar pela logomarca oficial). |
 
 ## Como cadastrar uma espécie nova
 Em `especies.js`, copie um bloco `{ ... }` inteiro, cole no fim da lista (antes do `];`),
