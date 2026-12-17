@@ -1,0 +1,115 @@
+/* =========================================================
+   EcoMadeira Guia - estilos (aparência)
+   Paleta do escopo: verde, marrom, branco e cinza.
+   ========================================================= */
+:root {
+  --verde: #2f5d3a;        /* cor principal (cabeçalho, botões) */
+  --verde-claro: #e6efe3;  /* fundos suaves */
+  --marrom: #7a5230;       /* destaques, números */
+  --marrom-claro: #f3ebe1;
+  --cinza: #5f6368;        /* textos secundários */
+  --cinza-claro: #eef0ef;  /* linhas e bordas */
+  --texto: #1f2421;
+  --fundo: #ffffff;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 70px; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: 76px;            /* espaço para o menu inferior */
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--verde); color: #fff;
+  padding: 10px 16px;
+}
+.marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 19px; }
+.marca b { font-weight: 700; color: #cfe6c6; }
+
+main { max-width: 760px; margin: 0 auto; padding: 16px; outline: none; }
+h1 { font-size: 26px; line-height: 1.15; margin: 8px 0 4px; }
+h2 { font-size: 18px; margin: 22px 0 8px; color: var(--verde); }
+p  { margin: 6px 0; }
+.sub { color: var(--cinza); font-size: 15px; }
+a { color: var(--verde); }
+
+/* ---------- Tela inicial ---------- */
+.capa {
+  background: var(--verde); color: #fff; border-radius: 14px;
+  padding: 22px 18px; margin-bottom: 14px;
+}
+.capa h1 { font-size: 28px; }
+.capa p { color: #e2eee0; }
+.atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.atalho {
+  display: block; padding: 14px; border-radius: 12px; text-decoration: none;
+  background: var(--verde-claro); color: var(--texto); min-height: 84px;
+}
+.atalho strong { display: block; color: var(--verde); font-size: 17px; }
+.atalho span { font-size: 14px; color: var(--cinza); }
+.atalho.breve { background: var(--cinza-claro); }
+.atalho.breve strong { color: var(--cinza); }
+
+/* ---------- Pesquisa ---------- */
+.busca {
+  width: 100%; font-size: 16px; padding: 12px 14px; margin: 10px 0 12px;
+  border: 2px solid var(--cinza-claro); border-radius: 10px; background: #fff;
+}
+.busca:focus { border-color: var(--verde); outline: none; }
+
+/* ---------- Catálogo ---------- */
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.cartao {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--cinza-claro); border-radius: 12px;
+  text-decoration: none; color: var(--texto); background: #fff; min-height: 64px;
+}
+.cartao:hover, .cartao:focus { border-color: var(--verde); }
+.cartao .tora { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--marrom-claro);
+  display: grid; place-items: center; color: var(--marrom); font-weight: 700; }
+.cartao .nomes { flex: 1; }
+.cartao strong { display: block; font-size: 17px; }
+.cartao em { color: var(--cinza); font-size: 14px; }
+.cartao .dado { text-align: right; font-size: 13px; color: var(--cinza); }
+.cartao .dado b { display: block; color: var(--marrom); font-size: 16px; }
+.vazio { color: var(--cinza); padding: 16px 0; }
+
+/* ---------- Ficha da espécie ---------- */
+.voltar { display: inline-block; margin-bottom: 6px; text-decoration: none; font-size: 15px; }
+.cientifico { font-style: italic; color: var(--cinza); margin: 0 0 6px; }
+.selo { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 20px;
+  background: var(--marrom-claro); color: var(--marrom); }
+.foto {
+  margin: 14px 0; height: 150px; border-radius: 12px; display: grid; place-items: center; text-align: center;
+  background: repeating-linear-gradient(90deg, #c9a57f 0 10px, #b88f66 10px 22px);
+  color: #fff; font-size: 14px; padding: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+.tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabela th, .tabela td { padding: 9px 6px; border-bottom: 1px solid var(--cinza-claro); text-align: left; vertical-align: top; }
+.tabela td.valor { text-align: right; font-weight: 600; color: var(--marrom); white-space: nowrap; }
+.tabela td.unid { color: var(--cinza); width: 64px; }
+.nota { font-size: 13px; color: var(--cinza); margin-top: 6px; }
+.indisp { color: var(--cinza); font-style: italic; }
+.ref { font-size: 13px; color: var(--cinza); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; margin: 6px 0; }
+.tags li { background: var(--verde-claro); color: var(--verde); border-radius: 20px; padding: 4px 10px; font-size: 14px; }
+.refs { padding-left: 20px; font-size: 14px; }
+.refs li { margin-bottom: 8px; }
+.aviso { background: var(--marrom-claro); border-left: 4px solid var(--marrom); padding: 10px 12px; border-radius: 8px; font-size: 14px; margin: 16px 0; }
+
+/* ---------- Menu inferior ---------- */
+.menu {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: #fff; border-top: 1px solid var(--cinza-claro);
+}
+.menu a {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 2px 10px; font-size: 12px; color: var(--cinza); text-decoration: none; min-height: 56px;
+}
+.menu svg { width: 24px; height: 24px; fill: currentColor; }
+.menu a.ativo { color: var(--verde); font-weight: 700; }

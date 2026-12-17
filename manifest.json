@@ -1,0 +1,11 @@
+{
+  "name": "EcoMadeira Guia",
+  "short_name": "EcoMadeira",
+  "description": "Consulta rápida de espécies de madeira para a construção civil.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f5d3a",
+  "icons": []
+}
