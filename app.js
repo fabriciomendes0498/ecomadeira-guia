@@ -1,5 +1,5 @@
 /* =========================================================
-   EcoMadeira Guia - lógica do aplicativo (js/app.js)
+   EcoMadeira Mobile - lógica do aplicativo (js/app.js)
 
    Como funciona, em resumo:
    1. O endereço da página tem um "#" que diz qual tela mostrar
@@ -38,6 +38,7 @@ function telaInicio() {
       <h1>Consulta rápida de madeiras</h1>
       <p>Propriedades, durabilidade e aplicações das espécies usadas na construção civil, com as referências de cada informação.</p>
     </section>
+    <p class="sub">Protótipo inicial em desenvolvimento: ${ESPECIES.length} espécies cadastradas até agora.</p>
 
     <input class="busca" id="buscaInicio" type="search" placeholder="Pesquisar espécie (ex.: jatobá)" aria-label="Pesquisar espécie">
 
@@ -181,7 +182,7 @@ function telaEmBreve(titulo, texto) {
 function telaSobre() {
   conteudo.innerHTML = `
     <h1>Sobre o aplicativo</h1>
-    <p>O EcoMadeira Guia é um aplicativo de consulta técnica sobre madeiras para a construção civil, desenvolvido pela EcoMadeira.</p>
+    <p>O EcoMadeira Mobile é um aplicativo de consulta técnica sobre madeiras para a construção civil, desenvolvido pela EcoMadeira.</p>
     <p class="sub">Versão 0.1: protótipo inicial (dezembro de 2026), com ${ESPECIES.length} espécies cadastradas.</p>
 
     <h2>Fontes das informações</h2>

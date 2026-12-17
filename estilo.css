@@ -1,5 +1,5 @@
 /* =========================================================
-   EcoMadeira Guia - estilos (aparência)
+   EcoMadeira Mobile - estilos (aparência)
    Paleta do escopo: verde, marrom, branco e cinza.
    ========================================================= */
 :root {
@@ -113,3 +113,10 @@ a { color: var(--verde); }
 }
 .menu svg { width: 24px; height: 24px; fill: currentColor; }
 .menu a.ativo { color: var(--verde); font-weight: 700; }
+
+/* Selo "Protótipo" no cabeçalho */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.prototipo {
+  font-size: 12px; font-weight: 600; color: #fff;
+  border: 1px solid rgba(255,255,255,.55); border-radius: 20px; padding: 2px 10px; white-space: nowrap;
+}
