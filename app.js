@@ -100,7 +100,7 @@ function desenharLista() {
       <a class="cartao" href="#especie-${esp.id}">
         <span class="tora">${esp.nomePopular[0]}</span>
         <span class="nomes"><strong>${esp.nomePopular}</strong><em>${esp.nomeCientifico}</em></span>
-        <span class="dado"><b>${formatar(esp.densidade12)}</b>kg/m³</span>
+        <span class="dado"><b>${esp.classe}</b>classe</span>
       </a>
     </li>
   `).join("");
@@ -111,14 +111,14 @@ function telaFicha(id) {
   const esp = ESPECIES.find((e) => e.id === id);
   if (!esp) { telaCatalogo(); return; }
 
+  // Valores da classe de resistência da espécie (lista CLASSES em especies.js)
+  const c = CLASSES[esp.classe];
   // Tabela de propriedades: [nome da propriedade, valor, unidade]
   const propriedades = [
-    ["Densidade aparente (12%)", esp.densidade12, "kg/m³"],
-    ["Compressão paralela às fibras (f<sub>c0</sub>)", esp.fc0, "MPa"],
-    ["Tração paralela às fibras (f<sub>t0</sub>)", esp.ft0, "MPa"],
-    ["Tração normal às fibras (f<sub>t90</sub>)", esp.ft90, "MPa"],
-    ["Cisalhamento (f<sub>v</sub>)", esp.fv, "MPa"],
-    ["Módulo de elasticidade (E<sub>c0</sub>)", esp.Ec0, "MPa"]
+    ["Resistência característica à compressão paralela às fibras (f<sub>c0,k</sub>)", c.fc0k, "MPa"],
+    ["Resistência característica ao cisalhamento (f<sub>v0,k</sub>)", c.fv0k, "MPa"],
+    ["Módulo de elasticidade médio (E<sub>c0,med</sub>)", c.Ec0med, "MPa"],
+    ["Densidade a 12% de umidade", c.densidade, "kg/m³"]
   ];
 
   conteudo.innerHTML = `
@@ -132,16 +132,19 @@ function telaFicha(id) {
     <h2>Outros nomes</h2>
     <p>${esp.outrosNomes.join(", ")}${citar(esp.outrosNomesFonte)}</p>
 
-    <h2>Propriedades físicas e mecânicas</h2>
+    <h2>Classe de resistência</h2>
+    <p class="classe"><b>${esp.classe}</b> <span class="ref">[2]</span></p>
+
+    <h2>Propriedades da classe ${esp.classe}</h2>
     <table class="tabela">
       ${propriedades.map(([nome, valor, unidade]) => `
         <tr>
           <th scope="row">${nome}</th>
-          <td class="valor">${valor != null ? formatar(valor) : "—"}</td>
+          <td class="valor">${formatar(valor)}</td>
           <td class="unid">${unidade}</td>
         </tr>`).join("")}
     </table>
-    <p class="nota">Valores médios, teor de umidade de 12%, obtidos em ${esp.nCP} corpos de prova isentos de defeitos (ensaios do LaMEM/EESC-USP). Fonte [1]. Valores médios não são valores característicos de projeto.</p>
+    <p class="nota">Valores da classe de resistência para umidade de 12% (ABNT NBR 7190-1:2022, Tabela 2) [1]. A classe da espécie segue a ABNT NBR 7190-3:2022, Tabela A.1 [2].</p>
 
     <h2>Durabilidade natural</h2>
     <p>${esp.durabilidade ? esp.durabilidade + citar(esp.durabilidadeFonte) : NAO_DISPONIVEL}</p>
@@ -162,7 +165,7 @@ function telaFicha(id) {
 
 // Junta só as referências usadas nesta ficha, sem repetir
 function referenciasDaFicha(esp) {
-  const usadas = [1, esp.outrosNomesFonte, esp.durabilidadeFonte, esp.tratabilidadeFonte, esp.aplicacoesFonte]
+  const usadas = [1, 2, esp.outrosNomesFonte, esp.durabilidadeFonte, esp.tratabilidadeFonte, esp.aplicacoesFonte]
     .filter((n) => n)                                   // tira os nulos
     .filter((n, i, lista) => lista.indexOf(n) === i)    // tira os repetidos
     .sort();
@@ -189,7 +192,7 @@ function telaSobre() {
     <ol class="refs">${Object.entries(REFERENCIAS).map(([n, r]) => `<li value="${n}">${r}</li>`).join("")}</ol>
 
     <h2>Importante</h2>
-    <p>As informações têm caráter informativo e não substituem o projeto estrutural. Os valores de resistência apresentados são médios; o dimensionamento deve seguir a ABNT NBR 7190-1:2022.</p>
+    <p>As informações têm caráter informativo e não substituem o projeto estrutural. As propriedades mostradas são os valores da classe de resistência de cada espécie, conforme a ABNT NBR 7190:2022; o dimensionamento deve seguir a norma completa.</p>
     <p>Informações não encontradas nas fontes consultadas aparecem como "Não disponível", sem estimativas.</p>
 
     <h2>Plataforma EcoMadeira</h2>

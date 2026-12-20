@@ -1,22 +1,30 @@
 /*
-  dados/especies.js
+  especies.js
   ------------------
-  Cadastro das espécies do EcoMadeira Guia (entrega de 21/12: 5 espécies).
+  Cadastro das espécies do EcoMadeira Mobile.
 
-  Cada espécie é um "objeto" com os mesmos campos. Para cadastrar uma nova,
-  copie um bloco { ... }, cole no fim da lista e troque os valores.
+  Referência normativa: ABNT NBR 7190:2022.
+   - A CLASSE DE RESISTÊNCIA de cada espécie nativa vem da
+     ABNT NBR 7190-3:2022, Anexo A, Tabela A.1 (fonte 2).
+   - Os VALORES de cada classe (fc0,k, fv0,k, Ec0,med e densidade)
+     vêm da ABNT NBR 7190-1:2022, Tabela 2 (fonte 1) e estão na lista CLASSES abaixo.
+     O app busca os valores automaticamente pela classe da espécie.
 
-  Regras do escopo do projeto:
-   - toda informação precisa ter referência (campo "fonte" -> ver REFERENCIAS no fim);
-   - o que não foi encontrado nas fontes fica como null e aparece como
-     "Não disponível nas fontes consultadas" (sem estimativa).
-
-  Propriedades mecânicas (fonte 1): valores MÉDIOS, umidade 12%,
-  ensaios do LaMEM/EESC-USP, conforme ABNT NBR 7190:1997, Anexo E.
-
-  Na entrega de 15/01 este arquivo vira um .json (está em .js agora para o
-  protótipo abrir com dois cliques, sem precisar de servidor).
+  Para cadastrar uma espécie nova, copie um bloco { ... }, cole no fim da lista
+  ESPECIES e troque os valores. Informação não encontrada nas fontes: use null
+  (o app mostra "Não disponível nas fontes consultadas").
+  Os campos que terminam em "Fonte" recebem o número da referência (lista REFERENCIAS).
 */
+
+/* Classes de resistência de espécies de florestas nativas
+   (ABNT NBR 7190-1:2022, Tabela 2 - valores para umidade de 12%) */
+const CLASSES = {
+  D20: { fc0k: 20, fv0k: 4, Ec0med: 10000, densidade: 500 },
+  D30: { fc0k: 30, fv0k: 5, Ec0med: 12000, densidade: 625 },
+  D40: { fc0k: 40, fv0k: 6, Ec0med: 14500, densidade: 750 },
+  D50: { fc0k: 50, fv0k: 7, Ec0med: 16500, densidade: 850 },
+  D60: { fc0k: 60, fv0k: 8, Ec0med: 19500, densidade: 1000 }
+};
 
 const ESPECIES = [
   {
@@ -24,21 +32,15 @@ const ESPECIES = [
     nomePopular: "Jatobá",
     nomeCientifico: "Hymenaea spp.",
     outrosNomes: ["jataí", "jatobá-curuba", "jutaí", "jutaí-açu", "jutaí-mirim", "copal", "quebra-machado"],
-    outrosNomesFonte: 2,
-    grupo: "Folhosa (dicotiledônea) nativa",
-    densidade12: 1074,          // kg/m³, massa específica aparente a 12% (fonte 1)
-    fc0: 93.3,                  // MPa, compressão paralela às fibras
-    ft0: 157.5,                 // MPa, tração paralela às fibras
-    ft90: 3.2,                  // MPa, tração normal às fibras
-    fv: 15.7,                   // MPa, cisalhamento
-    Ec0: 23607,                 // MPa, módulo de elasticidade na compressão paralela
-    nCP: 20,                    // nº de corpos de prova
+    outrosNomesFonte: 3,
+    grupo: "Folhosa nativa",
+    classe: "D60",
     durabilidade: "H. courbaril: altamente resistente a cupins e a fungos apodrecedores, mas suscetível a perfuradores marinhos. H. stilbocarpa: moderadamente durável.",
-    durabilidadeFonte: 2,
+    durabilidadeFonte: 3,
     tratabilidade: "Cerne impermeável a soluções preservativas, mesmo em tratamento sob pressão.",
-    tratabilidadeFonte: 2,
+    tratabilidadeFonte: 3,
     aplicacoes: ["dormentes e cruzetas", "vigas, caibros e tesouras", "portas, janelas e batentes", "forros, lambris, rodapés e painéis", "assoalhos"],
-    aplicacoesFonte: 2,
+    aplicacoesFonte: 3,
     observacoes: "O nome Jatobá reúne várias espécies do gênero Hymenaea, com durabilidade diferente entre elas."
   },
   {
@@ -46,94 +48,71 @@ const ESPECIES = [
     nomePopular: "Ipê",
     nomeCientifico: "Tabebuia serratifolia",
     outrosNomes: ["ipê-amarelo", "ipê-tabaco", "pau-d'arco", "piúva", "lapacho"],
-    outrosNomesFonte: 3,
-    grupo: "Folhosa (dicotiledônea) nativa",
-    densidade12: 1068,
-    fc0: 76.0,
-    ft0: 96.8,
-    ft90: 3.1,
-    fv: 13.1,
-    Ec0: 18011,
-    nCP: 22,
+    outrosNomesFonte: 4,
+    grupo: "Folhosa nativa",
+    classe: "D60",
     durabilidade: "Boa durabilidade natural.",
-    durabilidadeFonte: 3,
+    durabilidadeFonte: 4,
     tratabilidade: null,
     tratabilidadeFonte: null,
     aplicacoes: ["estruturas de cobertura", "pilares, postes e estacas", "dormentes e cruzetas", "esquadrias", "pisos residenciais e industriais", "deques", "revestimentos internos e externos"],
-    aplicacoesFonte: 3,
-    observacoes: "Madeira pesada e de secagem fácil, com trabalhabilidade moderada (fonte 3)."
+    aplicacoesFonte: 4,
+    observacoes: null
   },
   {
     id: "macaranduba",
     nomePopular: "Maçaranduba",
     nomeCientifico: "Manilkara spp.",
     outrosNomes: ["maçaranduba-amarela", "maçaranduba-vermelha", "parajuba", "aparaiú", "balata", "chauá"],
-    outrosNomesFonte: 3,
-    grupo: "Folhosa (dicotiledônea) nativa",
-    densidade12: 1143,
-    fc0: 82.9,
-    ft0: 138.5,
-    ft90: 5.4,
-    fv: 14.9,
-    Ec0: 22733,
-    nCP: 12,
+    outrosNomesFonte: 4,
+    grupo: "Folhosa nativa",
+    classe: "D60",
     durabilidade: null,
     durabilidadeFonte: null,
     tratabilidade: null,
     tratabilidadeFonte: null,
     aplicacoes: ["estruturas de cobertura", "pilares e postes", "estacas marítimas", "dormentes e cruzetas", "esquadrias", "pisos residenciais e industriais"],
-    aplicacoesFonte: 3,
+    aplicacoesFonte: 4,
     observacoes: null
+  },
+  {
+    id: "angelim-pedra",
+    nomePopular: "Angelim-pedra",
+    nomeCientifico: "Hymenolobium spp.",
+    outrosNomes: ["angelim", "angelim-amarelo", "angelim-da-mata", "angelim-do-pará", "angelim-macho", "mirarema"],
+    outrosNomesFonte: 3,
+    grupo: "Folhosa nativa",
+    classe: "D50",
+    durabilidade: "Durável a muito durável contra fungos apodrecedores; resistente a cupins-de-madeira-seca; moderadamente resistente a perfuradores marinhos.",
+    durabilidadeFonte: 3,
+    tratabilidade: "Cerne difícil de preservar; alburno muito fácil de preservar sob pressão (creosoto ou CCA).",
+    tratabilidadeFonte: 3,
+    aplicacoes: ["vigas e caibros", "portas, venezianas e caixilhos", "ripas e caibros secundários", "forros e lambris", "andaimes, pontaletes e fôrmas"],
+    aplicacoesFonte: 3,
+    observacoes: "Outras espécies do gênero Hymenolobium também são comercializadas como angelim-pedra (fonte 3)."
   },
   {
     id: "cupiuba",
     nomePopular: "Cupiúba",
     nomeCientifico: "Goupia glabra",
     outrosNomes: ["peroba-do-norte", "peroba-fedida", "copiúba", "copiúva", "cupiúba-rosa", "cachaceiro", "peniqueiro", "vinagreiro"],
-    outrosNomesFonte: 2,
-    grupo: "Folhosa (dicotiledônea) nativa",
-    densidade12: 838,
-    fc0: 54.4,
-    ft0: 62.1,
-    ft90: 3.3,
-    fv: 10.4,
-    Ec0: 13627,
-    nCP: 33,
+    outrosNomesFonte: 3,
+    grupo: "Folhosa nativa",
+    classe: "D40",
     durabilidade: "Moderadamente resistente a fungos apodrecedores e a cupins.",
-    durabilidadeFonte: 2,
+    durabilidadeFonte: 3,
     tratabilidade: "Moderadamente permeável a soluções preservativas (creosoto e CCA).",
-    tratabilidadeFonte: 2,
+    tratabilidadeFonte: 3,
     aplicacoes: ["postes, mourões, cruzetas e esteios", "pontes e pranchas de contenção", "vigas e caibros"],
-    aplicacoesFonte: 2,
-    observacoes: "Cheiro desagradável quando recém-cortada (fontes 2 e 3)."
-  },
-  {
-    id: "eucalipto-citriodora",
-    nomePopular: "Eucalipto citriodora",
-    nomeCientifico: "Eucalyptus citriodora (sin. Corymbia citriodora)",
-    outrosNomes: ["eucalipto"],
-    outrosNomesFonte: 2,
-    grupo: "Folhosa de reflorestamento",
-    densidade12: 999,
-    fc0: 62.0,
-    ft0: 123.6,
-    ft90: 3.9,
-    fv: 10.7,
-    Ec0: 18421,
-    nCP: 68,
-    durabilidade: "Resistente ao apodrecimento e suscetível a perfuradores marinhos. As informações sobre resistência a cupins são contraditórias.",
-    durabilidadeFonte: 2,
-    tratabilidade: "Cerne difícil de tratar; alburno permeável.",
-    tratabilidadeFonte: 2,
-    aplicacoes: ["postes, cruzetas, dormentes e mourões", "vigas e caibros"],
-    aplicacoesFonte: 2,
-    observacoes: "Madeira de reflorestamento."
+    aplicacoesFonte: 3,
+    observacoes: "Cheiro desagradável quando recém-cortada."
   }
 ];
 
 /* Lista de referências. O número de cada uma é o que vai nos campos "...Fonte". */
 const REFERENCIAS = {
-  1: "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 7190: Projeto de estruturas de madeira. Rio de Janeiro: ABNT, 1997. Anexo E – Valores médios usuais de resistência e rigidez de algumas madeiras nativas e de florestamento.",
-  2: "ZENID, G. J. (coord.). Madeira: uso sustentável na construção civil. 2. ed. São Paulo: Instituto de Pesquisas Tecnológicas (IPT): SVMA, 2009. (Publicação IPT, 3010). Fichas de espécies.",
-  3: "MELO, J. E.; CAMARGOS, J. A. A. A madeira e seus usos. Brasília: Serviço Florestal Brasileiro / Laboratório de Produtos Florestais (LPF), 2016. Fichas por espécie."
+  1: "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 7190-1: Projeto de estruturas de madeira – Parte 1: Critérios de dimensionamento. Rio de Janeiro: ABNT, 2022. Tabela 2.",
+  2: "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 7190-3: Projeto de estruturas de madeira – Parte 3: Métodos de ensaio para corpos de prova isentos de defeitos para madeiras de florestas nativas. Rio de Janeiro: ABNT, 2022. Anexo A, Tabela A.1.",
+  3: "ZENID, G. J. (coord.). Madeira: uso sustentável na construção civil. 2. ed. São Paulo: Instituto de Pesquisas Tecnológicas (IPT): SVMA, 2009. (Publicação IPT, 3010). Fichas de espécies.",
+  4: "MELO, J. E.; CAMARGOS, J. A. A. A madeira e seus usos. Brasília: Serviço Florestal Brasileiro / Laboratório de Produtos Florestais (LPF), 2016. Fichas por espécie."
 };
