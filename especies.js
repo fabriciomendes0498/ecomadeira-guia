@@ -4,8 +4,8 @@
   Cadastro das espécies do EcoMadeira Mobile.
 
   Referência normativa: ABNT NBR 7190:2022.
-   - A CLASSE DE RESISTÊNCIA de cada espécie nativa vem da
-     ABNT NBR 7190-3:2022, Anexo A, Tabela A.1 (fonte 2).
+   - A CLASSE DE RESISTÊNCIA e o nome científico de cada espécie nativa vêm da
+     ABNT NBR 7190-3:2022, Anexo A, Tabela A.1, páginas 34 a 36 (fonte 2).
    - Os VALORES de cada classe (fc0,k, fv0,k, Ec0,med e densidade)
      vêm da ABNT NBR 7190-1:2022, Tabela 2, página 12 (fonte 1), e estão na lista CLASSES abaixo.
    - Os valores de cálculo usam kmod (Tabelas 4 e 5) e γw (item 5.8.5) da mesma norma.
@@ -31,7 +31,7 @@ const ESPECIES = [
   {
     id: "jatoba",
     nomePopular: "Jatobá",
-    nomeCientifico: "Hymenaea spp.",
+    nomeCientifico: "Hymenaea stilbocarpa",
     outrosNomes: ["jataí", "jatobá-curuba", "jutaí", "jutaí-açu", "jutaí-mirim", "copal", "quebra-machado"],
     outrosNomesFonte: 3,
     grupo: "Folhosa nativa",
@@ -63,7 +63,7 @@ const ESPECIES = [
   {
     id: "macaranduba",
     nomePopular: "Maçaranduba",
-    nomeCientifico: "Manilkara spp.",
+    nomeCientifico: "Manilkara sp.",
     outrosNomes: ["maçaranduba-amarela", "maçaranduba-vermelha", "parajuba", "aparaiú", "balata", "chauá"],
     outrosNomesFonte: 4,
     grupo: "Folhosa nativa",
@@ -79,7 +79,7 @@ const ESPECIES = [
   {
     id: "angelim-pedra",
     nomePopular: "Angelim-pedra",
-    nomeCientifico: "Hymenolobium spp.",
+    nomeCientifico: "Hymenolobium petraeum",
     outrosNomes: ["angelim", "angelim-amarelo", "angelim-da-mata", "angelim-do-pará", "angelim-macho", "mirarema"],
     outrosNomesFonte: 3,
     grupo: "Folhosa nativa",
@@ -106,7 +106,7 @@ const ESPECIES = [
     tratabilidadeFonte: 3,
     aplicacoes: ["postes, mourões, cruzetas e esteios", "pontes e pranchas de contenção", "vigas e caibros"],
     aplicacoesFonte: 3,
-    observacoes: "Cheiro desagradável quando recém-cortada."
+    observacoes: "Na Tabela A.1 da ABNT NBR 7190-3:2022 aparece com o nome Copiúba. Cheiro desagradável quando recém-cortada."
   }
 ];
 
