@@ -6,7 +6,7 @@
   Sempre que mudar algum arquivo, aumente o número da VERSAO abaixo
   para o celular baixar a versão nova.
 */
-const VERSAO = "ecomadeira-v3";
+const VERSAO = "ecomadeira-v4";
 const ARQUIVOS = ["./", "index.html", "estilo.css", "app.js", "especies.js", "manifest.json", "icone-192.png", "icone-512.png"];
 
 // Ao instalar: guarda os arquivos

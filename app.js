@@ -146,6 +146,39 @@ function telaFicha(id) {
     </table>
     <p class="nota">Valores da classe de resistência para umidade de 12% (ABNT NBR 7190-1:2022, Tabela 2) [1]. A classe da espécie segue a ABNT NBR 7190-3:2022, Tabela A.1 [2].</p>
 
+    <h2>Propriedades complementares</h2>
+    <table class="tabela">
+      <tr><th scope="row">Módulo de elasticidade característico (E<sub>0,05</sub> = 0,7 · E<sub>c0,med</sub>)</th>
+          <td class="valor">${formatar(0.7 * c.Ec0med)}</td><td class="unid">MPa</td></tr>
+      <tr><th scope="row">Módulo de elasticidade transversal (G<sub>med</sub> = E<sub>0,med</sub> / 16)</th>
+          <td class="valor">${formatar(c.Ec0med / 16)}</td><td class="unid">MPa</td></tr>
+    </table>
+    <p class="nota">Com a Tabela 2, considera-se E<sub>0,med</sub> = E<sub>c0,med</sub> (item 5.8.7) [1].</p>
+
+    <h2>Valores de cálculo</h2>
+    <p class="sub">Madeira serrada. Escolha a classe de carregamento e a classe de umidade:</p>
+    <div class="calc">
+      <label>Classe de carregamento
+        <select id="carga">
+          <option value="0.60">Permanente (0,60)</option>
+          <option value="0.70" selected>Longa duração (0,70)</option>
+          <option value="0.80">Média duração (0,80)</option>
+          <option value="0.90">Curta duração (0,90)</option>
+          <option value="1.10">Instantânea (1,10)</option>
+        </select>
+      </label>
+      <label>Classe de umidade
+        <select id="umidade">
+          <option value="1.00" selected>1: até 65% (1,00)</option>
+          <option value="0.90">2: 65% a 75% (0,90)</option>
+          <option value="0.80">3: 75% a 85% (0,80)</option>
+          <option value="0.70">4: acima de 85% (0,70)</option>
+        </select>
+      </label>
+    </div>
+    <table class="tabela" id="resultado"></table>
+    <p class="nota">X<sub>d</sub> = k<sub>mod</sub> · X<sub>k</sub> / γ<sub>w</sub>, com k<sub>mod</sub> = k<sub>mod1</sub> · k<sub>mod2</sub> (Tabelas 4 e 5); γ<sub>w</sub> = 1,4 para tensões normais e 1,8 para cisalhamento (item 5.8.5). Com a Tabela 2: f<sub>t0,d</sub> = f<sub>c0,d</sub> (6.2.2) e f<sub>m,d</sub> = f<sub>c0,d</sub> (6.3.4) [1].</p>
+
     <h2>Durabilidade natural</h2>
     <p>${esp.durabilidade ? esp.durabilidade + citar(esp.durabilidadeFonte) : NAO_DISPONIVEL}</p>
 
@@ -161,6 +194,27 @@ function telaFicha(id) {
     <h2>Referências</h2>
     <ol class="refs">${referenciasDaFicha(esp)}</ol>
   `;
+
+  // Calcula os valores de cálculo sempre que o usuário muda uma opção
+  const atualizar = () => {
+    const kmod1 = Number(document.getElementById("carga").value);
+    const kmod2 = Number(document.getElementById("umidade").value);
+    const kmod = kmod1 * kmod2;
+    const fc0d = kmod * c.fc0k / 1.4;
+    const fv0d = kmod * c.fv0k / 1.8;
+    const linhas = [
+      ["k<sub>mod</sub> = k<sub>mod1</sub> · k<sub>mod2</sub>", kmod.toLocaleString("pt-BR", { maximumFractionDigits: 3 }), ""],
+      ["Compressão paralela (f<sub>c0,d</sub>)", formatar(fc0d), "MPa"],
+      ["Tração paralela (f<sub>t0,d</sub> = f<sub>c0,d</sub>)", formatar(fc0d), "MPa"],
+      ["Flexão (f<sub>m,d</sub> = f<sub>c0,d</sub>)", formatar(fc0d), "MPa"],
+      ["Cisalhamento (f<sub>v0,d</sub>)", fv0d.toLocaleString("pt-BR", { maximumFractionDigits: 2 }), "MPa"]
+    ];
+    document.getElementById("resultado").innerHTML = linhas.map(([n, v, u]) =>
+      `<tr><th scope="row">${n}</th><td class="valor">${v}</td><td class="unid">${u}</td></tr>`).join("");
+  };
+  document.getElementById("carga").addEventListener("change", atualizar);
+  document.getElementById("umidade").addEventListener("change", atualizar);
+  atualizar();
 }
 
 // Junta só as referências usadas nesta ficha, sem repetir

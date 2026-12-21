@@ -7,7 +7,8 @@
    - A CLASSE DE RESISTÊNCIA de cada espécie nativa vem da
      ABNT NBR 7190-3:2022, Anexo A, Tabela A.1 (fonte 2).
    - Os VALORES de cada classe (fc0,k, fv0,k, Ec0,med e densidade)
-     vêm da ABNT NBR 7190-1:2022, Tabela 2 (fonte 1) e estão na lista CLASSES abaixo.
+     vêm da ABNT NBR 7190-1:2022, Tabela 2, página 12 (fonte 1), e estão na lista CLASSES abaixo.
+   - Os valores de cálculo usam kmod (Tabelas 4 e 5) e γw (item 5.8.5) da mesma norma.
      O app busca os valores automaticamente pela classe da espécie.
 
   Para cadastrar uma espécie nova, copie um bloco { ... }, cole no fim da lista
@@ -111,7 +112,7 @@ const ESPECIES = [
 
 /* Lista de referências. O número de cada uma é o que vai nos campos "...Fonte". */
 const REFERENCIAS = {
-  1: "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 7190-1: Projeto de estruturas de madeira – Parte 1: Critérios de dimensionamento. Rio de Janeiro: ABNT, 2022. Tabela 2.",
+  1: "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 7190-1: Projeto de estruturas de madeira – Parte 1: Critérios de dimensionamento. Rio de Janeiro: ABNT, 2022. Itens 5.8.4, 5.8.5, 5.8.7, 6.2.2 e 6.3.4; Tabelas 2, 4 e 5.",
   2: "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 7190-3: Projeto de estruturas de madeira – Parte 3: Métodos de ensaio para corpos de prova isentos de defeitos para madeiras de florestas nativas. Rio de Janeiro: ABNT, 2022. Anexo A, Tabela A.1.",
   3: "ZENID, G. J. (coord.). Madeira: uso sustentável na construção civil. 2. ed. São Paulo: Instituto de Pesquisas Tecnológicas (IPT): SVMA, 2009. (Publicação IPT, 3010). Fichas de espécies.",
   4: "MELO, J. E.; CAMARGOS, J. A. A. A madeira e seus usos. Brasília: Serviço Florestal Brasileiro / Laboratório de Produtos Florestais (LPF), 2016. Fichas por espécie."
